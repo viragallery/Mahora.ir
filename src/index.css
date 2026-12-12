@@ -1,0 +1,442 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0a0a0b;
+  --color-ink-2: #121214;
+  --color-ink-3: #1c1c1f;
+  --color-bone: #f4f0e8;
+  --color-bone-2: #eae4d8;
+  --color-bone-3: #dcd4c5;
+  --color-champagne: #d9be97;
+  --color-bronze: #a97c4f;
+  --color-oxblood: #6b1b24;
+  --color-chrome: #c9c4bb;
+  --font-display: "Bodoni Moda", "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    background-color: var(--color-ink);
+    color: var(--color-bone);
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: "Vazirmatn", system-ui, -apple-system, sans-serif;
+    background-color: var(--color-ink);
+    color: var(--color-bone);
+    overflow-x: clip;
+    line-height: 1.75;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+
+  ::selection {
+    background: rgba(169, 124, 79, 0.32);
+    color: #fffaf2;
+  }
+}
+
+/* ── Custom cursor (precise pointers only) ─────────────────────────── */
+@media (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor [role="button"] {
+    cursor: none;
+  }
+  body.has-custom-cursor input,
+  body.has-custom-cursor textarea,
+  body.has-custom-cursor select {
+    cursor: text;
+  }
+  body.has-custom-cursor [data-hide-cursor],
+  body.has-custom-cursor [data-hide-cursor] * {
+    cursor: crosshair;
+  }
+}
+
+/* ── Editorial micro-typography ────────────────────────────────────── */
+.label {
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 10px;
+  line-height: 1.5;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.label-sm {
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 9px;
+  line-height: 1.5;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* Persian micro-label: no uppercase / no letter-spacing (correct Arabic-script setting) */
+.micro-fa {
+  font-family: "Vazirmatn", system-ui, sans-serif;
+  font-size: 10px;
+  line-height: 1.75;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+
+.font-fa {
+  font-family: "Vazirmatn", system-ui, sans-serif;
+}
+
+.num {
+  font-family: "Bodoni Moda", Georgia, serif;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+.vertical-rl {
+  writing-mode: vertical-rl;
+}
+
+/* ── Metallic treatments ───────────────────────────────────────────── */
+.chrome-text {
+  background: linear-gradient(
+    100deg,
+    #8d7a5f 0%,
+    #e9dcc6 28%,
+    #fffaf0 50%,
+    #c9b48f 72%,
+    #8d7a5f 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: chrome-sheen 9s linear infinite;
+}
+
+@keyframes chrome-sheen {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 220% center;
+  }
+}
+
+.outline-bone {
+  color: transparent;
+  -webkit-text-stroke: 1.2px rgba(244, 240, 232, 0.72);
+}
+
+.outline-ink {
+  color: transparent;
+  -webkit-text-stroke: 1.2px rgba(10, 10, 11, 0.62);
+}
+
+/* ── Buttons ───────────────────────────────────────────────────────── */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border-radius: 999px;
+  padding: 0.85rem 1.65rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1;
+  overflow: hidden;
+  transition:
+    background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn .arrow {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn:hover .arrow {
+  transform: translateX(-4px);
+}
+
+.btn-bone {
+  background: var(--color-bone);
+  color: var(--color-ink);
+}
+
+.btn-bone:hover {
+  background: var(--color-champagne);
+  transform: translateY(-2px);
+}
+
+.btn-ink {
+  background: var(--color-ink);
+  color: var(--color-bone);
+}
+
+.btn-ink:hover {
+  background: var(--color-bronze);
+  color: #fffaf2;
+  transform: translateY(-2px);
+}
+
+.btn-line-bone {
+  border: 1px solid rgba(244, 240, 232, 0.34);
+  color: var(--color-bone);
+  background: transparent;
+}
+
+.btn-line-bone:hover {
+  background: var(--color-bone);
+  color: var(--color-ink);
+  border-color: var(--color-bone);
+  transform: translateY(-2px);
+}
+
+.btn-line-ink {
+  border: 1px solid rgba(10, 10, 11, 0.28);
+  color: var(--color-ink);
+  background: transparent;
+}
+
+.btn-line-ink:hover {
+  background: var(--color-ink);
+  color: var(--color-bone);
+  border-color: var(--color-ink);
+  transform: translateY(-2px);
+}
+
+/* ── Link underline ────────────────────────────────────────────────── */
+.link-line {
+  position: relative;
+}
+
+.link-line::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: -3px;
+  height: 1px;
+  width: 0;
+  background: currentColor;
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.link-line:hover::after {
+  width: 100%;
+}
+
+/* ── Surfaces ──────────────────────────────────────────────────────── */
+.glass-ink {
+  background: rgba(10, 10, 11, 0.58);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(244, 240, 232, 0.14);
+}
+
+.glass-bone {
+  background: rgba(244, 240, 232, 0.76);
+  backdrop-filter: blur(20px) saturate(130%);
+  -webkit-backdrop-filter: blur(20px) saturate(130%);
+  border: 1px solid rgba(10, 10, 11, 0.12);
+}
+
+.hairline-bone {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(244, 240, 232, 0.22) 50%,
+    transparent
+  );
+  height: 1px;
+}
+
+.hairline-ink {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(10, 10, 11, 0.18) 50%,
+    transparent
+  );
+  height: 1px;
+}
+
+/* ── Fields ────────────────────────────────────────────────────────── */
+.field-line {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(10, 10, 11, 0.24);
+  padding: 0.6rem 0;
+  font-size: 0.85rem;
+  color: var(--color-ink);
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.field-line::placeholder {
+  color: rgba(10, 10, 11, 0.42);
+}
+
+.field-line:focus {
+  border-color: var(--color-bronze);
+}
+
+.field-line-dark {
+  border-bottom-color: rgba(244, 240, 232, 0.24);
+  color: var(--color-bone);
+}
+
+.field-line-dark::placeholder {
+  color: rgba(244, 240, 232, 0.42);
+}
+
+.field-line-dark:focus {
+  border-color: var(--color-champagne);
+}
+
+/* ── Marquee ───────────────────────────────────────────────────────── */
+@keyframes marquee-x {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-x 46s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* ── Slow rotation ─────────────────────────────────────────────────── */
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin-slow {
+  animation: spin-slow 22s linear infinite;
+}
+
+.spin-slower {
+  animation: spin-slow 48s linear infinite reverse;
+}
+
+/* ── Image loading ─────────────────────────────────────────────────── */
+@keyframes skeleton-light {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton-light {
+  background: linear-gradient(110deg, #e6dfd2 20%, #f2ece1 45%, #ded5c5 55%, #e6dfd2 80%);
+  background-size: 200% 100%;
+  animation: skeleton-light 1.8s ease-in-out infinite;
+}
+
+.skeleton-dark {
+  background: linear-gradient(110deg, #141214 20%, #221c1e 45%, #2e2521 55%, #141214 80%);
+  background-size: 200% 100%;
+  animation: skeleton-light 1.8s ease-in-out infinite;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #6b5a45, #a97c4f);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #d9be97;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ── Grain ─────────────────────────────────────────────────────────── */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.026;
+  background-image: radial-gradient(rgba(255, 250, 240, 0.6) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+  mix-blend-mode: screen;
+}
+
+/* ── Loupe ─────────────────────────────────────────────────────────── */
+.loupe-ring {
+  box-shadow:
+    0 22px 55px rgba(0, 0, 0, 0.38),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.55),
+    inset 0 0 26px rgba(255, 255, 255, 0.28);
+}
+
+/* ── Editorial frame corners ───────────────────────────────────────── */
+.corner-mark {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: currentColor;
+  opacity: 0.4;
+}
+
+/* ── Misc ──────────────────────────────────────────────────────────── */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.snap-x-mandatory {
+  scroll-snap-type: x mandatory;
+}
+
+.snap-start-always {
+  scroll-snap-align: start;
+}
